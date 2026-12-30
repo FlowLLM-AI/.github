@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1080 374" width="1080" height="374" role="img" aria-labelledby="title desc">
+  <title id="title">Three projects built on reme-app</title>
+  <desc id="desc">AxonX compares two portfolios. FlowLLM exposes one job through four interfaces.
+    Finance MCP replays the original headline at 10:05, before its correction at 10:09.
+    All three use the same Python runtime, reme-app. The chart is illustrative.</desc>
+  <style>
+    :root {
+      --ink: #172e4c; --muted: #465f7c; --line: #9aafc8; --guide: #9aafc84d;
+      --violet: #6546cf; --blue: #1266cd; --teal: #007d76;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e5efff; --muted: #b1c7df; --line: #7089a6; --guide: #7089a650;
+        --violet: #b7a1ff; --blue: #72b4ff; --teal: #53dfc9;
+      }
+    }
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 22px; font-weight: 500; text-anchor: middle; fill: var(--muted);
+    }
+    .brand { font-weight: 700; font-size: 33px; fill: var(--ink); letter-spacing: -.7px }
+    .label { font-weight: 600; font-size: 24px; fill: var(--ink) }
+    .code { font: 600 20px ui-monospace, Menlo, Consolas, monospace; fill: currentColor }
+    .axon { color: var(--violet) }
+    .flow { color: var(--blue) }
+    .finance { color: var(--teal) }
+    .lines { stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    .wire { stroke: var(--line); stroke-width: 2; fill: none }
+    .guide { stroke: var(--guide); stroke-width: 1.5; fill: none }
+    .node { fill: currentColor; fill-opacity: .065; stroke: currentColor; stroke-opacity: .45; stroke-width: 1.6 }
+    .beam, .trace, .ring { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .beam, .trace {
+        animation: send 6.8s ease-in-out infinite; stroke: currentColor; stroke-width: 4;
+        stroke-dasharray: 14 102; fill: none; stroke-linecap: round;
+      }
+      .trace { animation-delay: 1.4s }
+      .chart .trace { stroke-width: 6 }
+      .ring { animation: ping 6.8s ease-out 2.7s infinite }
+      .news { animation: select 6.8s ease-in-out 2.5s infinite }
+    }
+    @keyframes send {
+      0% { opacity: 0; stroke-dashoffset: 14 }
+      4%, 18% { opacity: 1 }
+      25%, 100% { opacity: 0; stroke-dashoffset: -100 }
+    }
+    @keyframes ping {
+      0% { opacity: .55; transform: scale(.5) }
+      15%, 100% { opacity: 0; transform: scale(1.7) }
+    }
+    @keyframes select {
+      0%, 28%, 100% { fill-opacity: .065; stroke-opacity: .45 }
+      10% { fill-opacity: .2; stroke-opacity: 1 }
+    }
+    @media (max-width: 560px) {
+      .axon .mark { transform: translate(74px, 7px) scale(.36) }
+      .flow .mark { transform: translate(416px, 7px) scale(.36) }
+      .finance .mark { transform: translate(740px, 7px) scale(.36) }
+      .layers { transform: translate(423px, 350px) }
+      .brand { font-size: 41px }
+      .label { font-size: 31px }
+      .runtime { font-size: 44px }
+      .code { font-size: 23px }
+    }
+  </style>
+  <defs>
+    <linearGradient id="rise" x1=".15" y1="1" x2=".7" y2="0">
+      <stop stop-color="#1665ec"/><stop offset=".5" stop-color="#00b6cf"/><stop offset="1" stop-color="#13dbc0"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#0877b8"/><stop offset=".45" stop-color="#176aeb"/><stop offset="1" stop-color="#6735ef"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#3436e8"/><stop offset=".43" stop-color="#178af5"/><stop offset=".88" stop-color="#0ae2c7"/>
+    </linearGradient>
+    <linearGradient id="tile" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#0dd6bb"/><stop offset=".44" stop-color="#079ce9"/>
+      <stop offset=".75" stop-color="#2660f6"/><stop offset="1" stop-color="#6b3ce4"/>
+    </linearGradient>
+    <linearGradient id="wash" x1="0" x2="0" y2="1">
+      <stop stop-color="currentColor" stop-opacity=".18" class="axon"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0" class="axon"/>
+    </linearGradient>
+    <path id="route-left" pathLength="100" d="M540 305H208Q180 305 180 277V263"/>
+    <path id="route-mid" pathLength="100" d="M540 321V263"/>
+    <path id="route-right" pathLength="100" d="M540 305H872Q900 305 900 277V263"/>
+    <path id="portfolio" pathLength="100" d="M51 191L73 169 95 176 118 138 141 148 163 129 186 142 208 111 230 121 254 99 278 114 304 85"/>
+    <path id="call" pathLength="100" d="M0 0H19Q32 0 32 -13V-17Q32 -30 46 -30H61"/>
+    <g id="branch">
+      <use xlink:href="#call" class="wire"/>
+      <use xlink:href="#call" class="trace"/>
+    </g>
+    <g id="document" class="lines" style="stroke-width:3">
+      <path d="M-20 15V-17Q-20 -23 -14 -23H8L20 -11V15Q20 21 14 21H-14Q-20 21 -20 15Z"/>
+      <path d="M7 -22V-10H19M-10 -2H8M-10 8H3"/>
+    </g>
+  </defs>
+
+  <!-- The branches meet at the common runtime. No project is a wrapper for the other two. -->
+  <g class="wire">
+    <use xlink:href="#route-left"/><use xlink:href="#route-mid"/><use xlink:href="#route-right"/>
+  </g>
+  <use xlink:href="#route-left" class="beam axon"/>
+  <use xlink:href="#route-mid" class="beam flow"/>
+  <use xlink:href="#route-right" class="beam finance"/>
+  <g fill="currentColor">
+    <circle cx="180" cy="263" r="4" class="axon"/>
+    <circle cx="540" cy="263" r="4" class="flow"/>
+    <circle cx="900" cy="263" r="4" class="finance"/>
+  </g>
+  <g transform="translate(452 350)" class="lines layers" style="stroke-width:3">
+    <path d="M-18 -7 0 -16 18 -7 0 2Z" stroke="#09bcbb"/>
+    <path d="M-18 1 0 10 18 1" stroke="#2184ed"/>
+    <path d="M-18 9 0 18 18 9" stroke="#7854e8"/>
+  </g>
+  <text x="566" y="360" class="brand runtime">reme-app</text>
+
+  <g class="axon">
+    <g class="mark" transform="translate(92 7) scale(.36)">
+      <path fill="url(#fold)" d="M49 21Q55 9 65 9q10 0 16 12l43 94h-17q-15 0-21-14L53 29Z"/>
+      <path fill="url(#rise)" d="M3 115 46 23Q52 9 65 9q9 0 15 10-8-2-13 11l-32 70q-7 15-22 15Z"/>
+      <path fill="url(#signal)" d="M3 115 44 73q9-9 20-5l9 3 34-32q8-8 19-5l-35 49q-8 11-20 8l-13-4-24 21q-8 7-20 7Z"/>
+    </g>
+    <text class="brand" x="206" y="42">AxonX</text>
+    <g class="lines chart">
+      <path class="guide" d="M51 93H305M51 128H305M51 163H305M51 198H305"/>
+      <path fill="url(#wash)" stroke="none" d="M51 191L73 169 95 176 118 138 141 148 163 129 186 142 208 111 230 121 254 99 278 114 304 85V199H51Z"/>
+      <path class="finance" stroke-dasharray="5 6" stroke-width="3" d="M51 191L73 183 95 155 118 168 141 155 163 169 186 151 208 158 230 144 254 158 278 134 304 142"/>
+      <use xlink:href="#portfolio" stroke-width="4"/>
+      <use xlink:href="#portfolio" class="trace"/>
+      <circle cx="304" cy="142" r="5" fill="currentColor" class="finance"/>
+      <g transform="translate(304 85)">
+        <circle r="6" fill="currentColor"/>
+        <circle r="13" class="ring"/>
+      </g>
+    </g>
+    <text class="label" x="180" y="238">Compare portfolios</text>
+  </g>
+
+  <g class="flow">
+    <g class="mark" transform="translate(439 7) scale(.36)">
+      <path fill="url(#fold)" d="M6 117 32 37Q40 14 63 14H83L50 94C43 111 31 120 12 120H8Q5 120 6 117Z"/>
+      <path fill="url(#signal)" d="M12.5 97 19 77C25 59 39 51 57 51H99Q102 51 101 54C94 72 81 81 62 81H42C29 81 19 86 12.5 97Z"/>
+      <path fill="url(#rise)" d="M23.55 63 31.35 39C38 18 52 8 74 8H127Q130 8 129 11C122 29 109 38 88 38H62C43 38 30 46 23.55 63Z"/>
+    </g>
+    <text class="brand" x="566" y="42">FlowLLM</text>
+    <g transform="translate(540 140)">
+      <use xlink:href="#branch" transform="translate(35 0)"/>
+      <use xlink:href="#branch" transform="translate(35 0) scale(1 -1)"/>
+      <use xlink:href="#branch" transform="translate(-35 0) scale(-1 1)"/>
+      <use xlink:href="#branch" transform="translate(-35 0) scale(-1 -1)"/>
+      <rect class="node" x="-38" y="-29" width="76" height="58" rx="15"/>
+      <path class="lines" style="stroke-width:3" d="M-13 -10 -24 0 -13 10M13 -10 24 0 13 10M5 -15 -5 15"/>
+      <text class="code" x="-131" y="-23">CLI</text>
+      <text class="code" x="-131" y="37">HTTP</text>
+      <text class="code" x="131" y="-23">MCP</text>
+      <text class="code" x="131" y="37">SDK</text>
+    </g>
+    <text class="label" x="540" y="238">Run one job four ways</text>
+  </g>
+
+  <g class="finance">
+    <g class="mark" transform="translate(766 7) scale(.36)">
+      <rect x="4" y="4" width="120" height="120" rx="33" fill="url(#tile)"/>
+      <rect x="8" y="8" width="112" height="112" rx="30" fill="none" stroke="white" stroke-width="2" opacity=".3"/>
+      <path d="M14 70Q66 62 112 18Q104 5 84 5H40Q5 5 5 41V73Z" fill="white" opacity=".1"/>
+      <path d="M30 40Q30 28 42 28H104L94 45Q92 48 88 48H51V92Q51 97 46 97H35Q30 97 30 92Z" fill="white"/>
+      <path d="M40.5 93V105" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <path d="M71 56V88" stroke="#9ffff3" stroke-width="5" stroke-linecap="round"/>
+      <path d="M61 63H94L85 78H61Z" fill="#9ffff3"/>
+    </g>
+    <text class="brand" x="927" y="42">Finance MCP</text>
+    <path class="wire" d="M772 150H1028"/>
+    <path class="lines" style="stroke-width:3" d="M794 150H900"/>
+    <path pathLength="100" class="trace" d="M900 150H794"/>
+    <g transform="translate(794 101)">
+      <rect x="-34" y="-32" width="68" height="64" rx="13" class="node news"/>
+      <use xlink:href="#document"/>
+    </g>
+    <g transform="translate(900 101)" class="lines">
+      <circle r="22"/><path d="M0 -13V0L9 6M0 29V45"/>
+    </g>
+    <use xlink:href="#document" x="1006" y="101" style="color:var(--line)"/>
+    <g fill="currentColor">
+      <circle cx="794" cy="150" r="5"/><circle cx="900" cy="150" r="5"/>
+      <circle cx="1006" cy="150" r="5" fill="var(--line)"/>
+    </g>
+    <text class="code" x="794" y="188">10:03</text>
+    <text class="code" x="900" y="188">10:05</text>
+    <text class="code" x="1006" y="188" style="color:var(--muted)">10:09</text>
+    <text class="label" x="900" y="238">Replay a headline</text>
+  </g>
+</svg>
